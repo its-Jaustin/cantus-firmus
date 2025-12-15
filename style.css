@@ -1,0 +1,557 @@
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #ffffff;
+    min-height: 100vh;
+    color: #333;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 15px 20px;
+}
+
+/* Navigation styles */
+.page-navigation {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.nav-button {
+    flex: 1;
+    background: #ffffff;
+    border: 1px solid #ddd;
+    padding: 12px 20px;
+    font-size: 0.95rem;
+    font-weight: 400;
+    color: #666;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border-radius: 0;
+    position: relative;
+}
+
+.nav-button:first-child {
+    border-right: none;
+}
+
+.nav-button:last-child {
+    border-left: none;
+}
+
+.nav-button:hover {
+    background: #f8f9fa;
+    color: #333;
+}
+
+.nav-button.active {
+    background: #007AFF;
+    color: #ffffff;
+    font-weight: 500;
+}
+
+.nav-button.active:hover {
+    background: #0056CC;
+    color: #ffffff;
+}
+
+/* Header styles */
+header {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+h1 {
+    color: #333;
+    font-size: 1.4rem;
+    font-weight: 300;
+    margin-bottom: 12px;
+}
+
+/* Scale button styles */
+.scale-button-row {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.scale-button {
+    background: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 6px 16px;
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: #333;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-width: 70px;
+}
+
+.scale-button:hover {
+    border-color: #999;
+    background: #f8f8f8;
+}
+
+.scale-button.active {
+    background: #333;
+    color: white;
+    border-color: #333;
+}
+
+.scale-button.active:hover {
+    background: #555;
+    border-color: #555;
+}
+
+/* Generate button styles */
+.generate-button {
+    background: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 6px 20px;
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: #333;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-width: 150px;
+}
+
+.generate-button:hover {
+    border-color: #999;
+    background: #f8f8f8;
+}
+
+.generate-button:active {
+    background: #333;
+    color: white;
+    border-color: #333;
+}
+
+/* Note section styles */
+.note-section {
+    margin-bottom: 8px;
+}
+
+.row-label {
+    text-align: center;
+    font-size: 0.8rem;
+    color: #666;
+    font-weight: 300;
+    margin-bottom: 6px;
+}
+
+/* Note button row styles */
+.button-row {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    flex-wrap: wrap;
+    margin-bottom: 5px;
+}
+
+.note-button {
+    background: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    width: 42px;
+    height: 42px;
+    font-size: 1rem;
+    font-weight: 400;
+    color: #333;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.note-button:hover {
+    border-color: #999;
+    background: #f8f8f8;
+}
+
+.note-button:active {
+    background: #f0f0f0;
+}
+
+.note-button.active {
+    background: #333;
+    color: white;
+    border-color: #333;
+}
+
+.note-button.active:hover {
+    background: #555;
+    border-color: #555;
+}
+
+/* Main content styles */
+main {
+    background: #ffffff;
+    padding: 0;
+}
+
+/* Key signature container styles for both ID and class selectors */
+#key-signature-container,
+.key-signature-container {
+    text-align: center;
+    margin-bottom: 10px;
+    padding: 1px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: auto;
+}
+
+/* Component container centering */
+.key-signature-selector {
+    text-align: center;
+    margin: 0 auto;
+    max-width: 800px;
+}
+
+/* OSMD container styles for both ID and class selectors */
+#osmd-container,
+.osmd-container {
+    display: inline-block;
+    background: white;
+    border: 1px solid #ddd;
+    padding: 5px;
+    min-width: 165px;
+    margin: 0 auto;
+}
+
+#osmd-container svg,
+.osmd-container svg {
+    display: block;
+    margin: 0 auto;
+}
+
+/* Hide time signatures, notes, and rests - only show clef and key signature */
+#osmd-container .vf-timesig,
+#osmd-container [class*="timesig"],
+#osmd-container [class*="TimeSignature"],
+.osmd-container .vf-timesig,
+.osmd-container [class*="timesig"],
+.osmd-container [class*="TimeSignature"] {
+    display: none !important;
+    visibility: hidden !important;
+}
+
+#osmd-container .vf-stavenote,
+#osmd-container .vf-note,
+#osmd-container .vf-rest,
+#osmd-container [class*="note"],
+#osmd-container [class*="rest"],
+.osmd-container .vf-stavenote,
+.osmd-container .vf-note,
+.osmd-container .vf-rest,
+.osmd-container [class*="note"],
+.osmd-container [class*="rest"] {
+    display: none !important;
+    visibility: hidden !important;
+}
+
+/* Hide bar lines completely */
+#osmd-container .vf-barline,
+#osmd-container [class*="barline"],
+#osmd-container [class*="Barline"],
+.osmd-container .vf-barline,
+.osmd-container [class*="barline"],
+.osmd-container [class*="Barline"] {
+    display: none !important;
+    visibility: hidden !important;
+}
+
+/* Also hide any vertical lines that might be bar lines */
+#osmd-container svg line[x1][x2],
+.osmd-container svg line[x1][x2] {
+    display: none !important;
+}
+
+/* Try to hide time signature by position (usually appears after clef and key sig) */
+#osmd-container g:has(text:contains("4")),
+.osmd-container g:has(text:contains("4")) {
+    display: none !important;
+}
+
+#no-selection {
+    font-size: 0.85rem;
+    color: #666;
+    font-weight: 300;
+}
+
+.content {
+    text-align: center;
+}
+
+.content h2 {
+    color: #333;
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+    font-weight: 300;
+}
+
+.content p {
+    color: #666;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    font-weight: 300;
+}
+
+/* Cantus Firmus Display Styles */
+#cantus-firmus-container {
+    background: #ffffff;
+    padding: 12px;
+    border-radius: 4px;
+    border: 1px solid #ddd;
+    margin-top: 10px;
+}
+
+#cantus-firmus-container h2 {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+}
+
+#cf-music-display {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 10px;
+    min-height: 80px;
+    text-align: center;
+}
+
+#cf-music-display > div {
+    display: inline-block;
+    margin: 0 auto;
+}
+
+#cf-music-display svg {
+    display: block;
+    margin: 0 auto;
+}
+
+#cf-labels {
+    background: #f8f8f8;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 10px;
+}
+
+.label-row {
+    display: flex;
+    align-items: baseline;
+    margin-bottom: 8px;
+    font-size: 0.85rem;
+}
+
+.label-row:last-child {
+    margin-bottom: 0;
+}
+
+.label-title {
+    font-weight: 500;
+    color: #333;
+    min-width: 110px;
+    margin-right: 8px;
+}
+
+#note-names-display,
+#scale-degrees-display {
+    color: #666;
+    font-weight: 300;
+    font-family: 'Courier New', monospace;
+    font-size: 0.9rem;
+}
+
+/* Footer styles */
+footer {
+    text-align: center;
+    padding: 20px 0;
+    margin-top: 30px;
+    border-top: 1px solid #eee;
+}
+
+footer p {
+    color: #999;
+    font-size: 0.85rem;
+    font-weight: 300;
+    margin: 0;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .container {
+        padding: 20px 15px;
+    }
+    
+    h1 {
+        font-size: 1.8rem;
+    }
+    
+    .scale-button {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+        min-width: 70px;
+    }
+    
+    .note-button {
+        width: 45px;
+        height: 45px;
+        font-size: 1.1rem;
+    }
+    
+    .button-row {
+        gap: 6px;
+    }
+}
+
+@media (max-width: 480px) {
+    .scale-button {
+        padding: 8px 16px;
+        font-size: 0.85rem;
+        min-width: 60px;
+    }
+    
+    .row-label {
+        font-size: 0.8rem;
+        margin-bottom: 8px;
+    }
+    
+    .note-button {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+    }
+    
+    .button-row {
+        gap: 4px;
+    }
+    
+    h1 {
+        font-size: 1.5rem;
+    }
+}
+
+/* Counterpoint page styles */
+.counterpoint-input-section {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.input-label {
+    display: block;
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.input-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+
+.cantus-input {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 1rem;
+    border: 2px solid #ddd;
+    border-radius: 6px;
+    background: #ffffff;
+    transition: all 0.2s ease;
+    font-family: 'Courier New', monospace;
+    text-align: center;
+}
+
+.cantus-input:focus {
+    outline: none;
+    border-color: #007AFF;
+    box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.1);
+}
+
+.cantus-input::placeholder {
+    color: #999;
+    font-style: italic;
+}
+
+.input-help {
+    text-align: center;
+    margin-top: 8px;
+}
+
+.input-help small {
+    color: #666;
+    font-size: 0.85rem;
+    line-height: 1.4;
+}
+
+.counterpoint-result {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+.counterpoint-result h3 {
+    color: #333;
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: 8px;
+    text-align: left;
+}
+
+.scale-degrees {
+    font-family: 'Courier New', monospace;
+    font-size: 1.1rem;
+    background: #ffffff;
+    padding: 12px 16px;
+    border-radius: 4px;
+    border: 1px solid #ddd;
+    margin-bottom: 15px;
+    letter-spacing: 0.1em;
+}
+
+/* Responsive adjustments for counterpoint page */
+@media (max-width: 768px) {
+    .counterpoint-input-section {
+        max-width: 100%;
+        padding: 0 10px;
+    }
+    
+    .cantus-input {
+        font-size: 16px; /* Prevent zoom on iOS */
+    }
+    
+    /* Navigation responsive adjustments */
+    .page-navigation {
+        max-width: 300px;
+        margin-bottom: 15px;
+    }
+    
+    .nav-button {
+        padding: 10px 16px;
+        font-size: 0.9rem;
+    }
+}

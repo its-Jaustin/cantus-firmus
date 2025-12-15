@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.">
+    <title>Cantus Firmus Flask App</title>
+    <link rel="stylesheet" href="../style.css">
+    <script src="https://cdn.jsdelivr.net/npm/opensheetmusicdisplay@1.8.5/build/opensheetmusicdisplay.min.js"></script>
+    <script src="../components/KeySignatureSelector.js"></script>
+    <script src="../cantus._firmus.js" defer></script>
+</head>
+<body>
+    <div class="container">
+        <nav class="page-navigation">
+            <button class="nav-button active" onclick="window.location.href='/'">Cantus Firmus</button>
+            <button class="nav-button" onclick="window.location.href='/counterpoint'">Counterpoint</button>
+        </nav>
+        
+        <header>
+            <h1>Cantus Firmus Generator</h1>
+            
+            <!-- Key Signature Selector Component will be inserted here -->
+            <div id="key-signature-selector-container"></div>
+        </header>
+        
+        
+        <main>
+            <div style="text-align: center; margin: 10px 0;">
+                <button id="generate-button" class="generate-button" onclick="generateCantusFirmus()">Generate Cantus Firmus</button>
+            </div>
+            
+            <div id="cantus-firmus-container" style="display: none;">
+                <div id="cf-music-display"></div>
+                <div id="cf-labels" style="margin-top: 10px;">
+                    <div class="label-row">
+                        <span class="label-title">Note Names:</span>
+                        <span id="note-names-display"></span>
+                    </div>
+                    <div class="label-row">
+                        <span class="label-title">Scale Degrees:</span>
+                        <span id="scale-degrees-display"></span>
+                    </div>
+                </div>
+            </div>
+            
+        </main>
+        
+        <footer>
+            <p>Made by Austin Jackson</p>
+        </footer>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Counterpoint Generator</title>
+    <link rel="stylesheet" href="../style.css">
+    <script src="https://cdn.jsdelivr.net/npm/opensheetmusicdisplay@1.8.5/build/opensheetmusicdisplay.min.js"></script>
+    <script src="../components/KeySignatureSelector.js"></script>
+</head>
+<body>
+    <div class="container">
+        <nav class="page-navigation">
+            <button class="nav-button" onclick="window.location.href='/'">Cantus Firmus</button>
+            <button class="nav-button active" onclick="window.location.href='/counterpoint'">Counterpoint</button>
+        </nav>
+        
+        <header>
+            <h1>Counterpoint Generator</h1>
+            <p style="text-align: center; color: #666; margin-bottom: 30px;">
+                Generate species counterpoint from cantus firmus
+            </p>
+            <div id="key-signature-selector-container"></div>
+        </header>
+        
+        <main>
+            <div style="text-align: center; margin: 10px 0;">
+                <button id="generate-button" class="generate-button" onclick="generateCounterpoint()">Generate Counterpoint</button>
+            </div>
+        </main>
+        
+        
+        
+</body>
+</html>
